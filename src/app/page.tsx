@@ -12,7 +12,7 @@ export default async function Home() {
     const response = await getFeaturedProducts();
     featuredProductCards = response.data.map(mapProductToCard);
   } catch (error) {
-    console.error("Gagal mengambil produk unggulanl:", error);
+    console.error("Gagal mengambil produk unggulan:", error);
   }
 
   let featuredProductCardsContent;
@@ -22,13 +22,13 @@ export default async function Home() {
       <div
         role="alert"
         className="rounded-2xl border border-red-200 bg-red-50 p-6 text-red-700">
-        Menu belum dapat dimuat. Silahkan coba kembali beberapa saat lagi.
+        Menu belum dapat dimuat. Silakan coba kembali beberapa saat lagi.
       </div>
     );
   } else if (featuredProductCards.length === 0) {
     featuredProductCardsContent = (
       <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 text-slate-600">
-        Belum ada menu unggulan yang tersedia
+        Belum ada menu unggulan yang tersedia.
       </div>
     );
   } else {
@@ -46,7 +46,7 @@ export default async function Home() {
       <section className="flex min-h-[calc(100vh-4rem)] items-center px-6 py-16">
         <div className="mx-auto w-full max-w-6xl">
           <p className="mb-4 text-sm font-semibold uppercase tracking-widest text-emerald-700">
-            Fresh, better mood
+            Fresh food, better mood
           </p>
 
           <h1 className="max-w-3xl text-4xl font-bold leading-tight text-slate-900 sm:text-5xl lg:text-6xl">
@@ -55,7 +55,7 @@ export default async function Home() {
 
           <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">
             Temukan pilihan makanan dan minuman segar yang dibuat untuk menemani
-            aktivitasmu setiap hari
+            aktivitasmu setiap hari.
           </p>
         </div>
       </section>
