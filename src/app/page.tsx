@@ -1,46 +1,7 @@
-import ProductCard from "@/components/products/product-card";
-import { getFeaturedProducts } from "@/lib/api/products";
-import {
-  mapProductToCard,
-  type ProductCardData,
-} from "@/lib/products/map-product-to-card";
+import FeaturedProducts from "@/components/products/featured-products";
+import { Suspense } from "react";
 
-export default async function Home() {
-  let featuredProductCards: ProductCardData[] | null = null;
-
-  try {
-    const response = await getFeaturedProducts();
-    featuredProductCards = response.data.map(mapProductToCard);
-  } catch (error) {
-    console.error("Gagal mengambil produk unggulan:", error);
-  }
-
-  let featuredProductCardsContent;
-
-  if (featuredProductCards === null) {
-    featuredProductCardsContent = (
-      <div
-        role="alert"
-        className="rounded-2xl border border-red-200 bg-red-50 p-6 text-red-700">
-        Menu belum dapat dimuat. Silakan coba kembali beberapa saat lagi.
-      </div>
-    );
-  } else if (featuredProductCards.length === 0) {
-    featuredProductCardsContent = (
-      <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 text-slate-600">
-        Belum ada menu unggulan yang tersedia.
-      </div>
-    );
-  } else {
-    featuredProductCardsContent = (
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {featuredProductCards.map((product) => (
-          <ProductCard key={product.id} product={product} />
-        ))}
-      </div>
-    );
-  }
-
+export default function Home() {
   return (
     <main className="flex-1 bg-emerald-50">
       <section className="flex min-h-[calc(100vh-4rem)] items-center px-6 py-16">
@@ -77,7 +38,14 @@ export default async function Home() {
             </h2>
           </div>
 
-          {featuredProductCardsContent}
+          <Suspense
+            fallback={
+              <output className="block rounded-2xl border border-emerald-100 bg-emerald-50 p-6 text-emerald-700">
+                Memuat menu unggulan
+              </output>
+            }>
+            <FeaturedProducts />
+          </Suspense>
         </div>
       </section>
     </main>
