@@ -41,7 +41,7 @@ export default function Home() {
           <Suspense
             fallback={
               <output className="block rounded-2xl border border-emerald-100 bg-emerald-50 p-6 text-emerald-700">
-                Memuat menu unggulan
+                Memuat menu unggulan...
               </output>
             }>
             <FeaturedProducts />
