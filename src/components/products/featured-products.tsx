@@ -1,7 +1,7 @@
 import { getFeaturedProducts } from "@/lib/api/products";
 import {
   mapProductToCard,
-  ProductCardData,
+  type ProductCardData,
 } from "@/lib/products/map-product-to-card";
 import ProductCard from "./product-card";
 
@@ -11,7 +11,7 @@ export default async function FeaturedProducts() {
     const response = await getFeaturedProducts();
     products = response.data.map(mapProductToCard);
   } catch (error) {
-    console.error("Gagal menga,bil produk unggulan:", error);
+    console.error("Gagal mengambil produk unggulan:", error);
   }
 
   if (products === null) {
