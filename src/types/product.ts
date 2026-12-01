@@ -11,6 +11,22 @@ export type ProductImage = {
   isPrimary: boolean;
 };
 
+export type ProductOptionValue = {
+  id: string;
+  value: string;
+  label: string;
+  position: string;
+};
+
+export type ProductOption = {
+  id: string;
+  name: string;
+  displayName: string;
+  isRequired: string;
+  position: number;
+  values: ProductOptionValue[];
+};
+
 export type ProductVariantOptionValue = {
   optionValue: {
     id: string;
@@ -47,6 +63,11 @@ export type ProductListItem = {
   category: ProductCategorySummary;
   images: ProductImage[];
   variants: ProductVariant[];
+};
+
+export type ProductDetail = Omit<ProductListItem, "images"> & {
+  images: (ProductImage & { position: number })[];
+  options: ProductOption[];
 };
 
 export type PaginationMeta = {
