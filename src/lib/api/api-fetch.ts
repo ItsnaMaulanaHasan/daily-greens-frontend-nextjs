@@ -1,4 +1,5 @@
 import "server-only";
+import { ApiError } from "./api-error";
 
 const apiBaseUrl = process.env.API_BASE_URL;
 
@@ -14,10 +15,23 @@ export async function apiFetch<T>(
   const response = await fetch(url, init);
 
   if (!response.ok) {
-    throw new Error(
-      `API request gagal: ${response.status} ${response.statusText}`,
+    const body: unknown = await response.json().catch(() => null);
+    throw new ApiError(
+      response.status,
+      getErrorMessage(body) ?? `API request gagal: ${response.status}`,
     );
   }
 
   return (await response.json()) as T;
+}
+
+function getErrorMessage(body: unknown): string | null {
+  if (typeof body !== "object" || body === null || !("message" in body)) {
+    return null;
+  }
+
+  const { message } = body;
+  if (typeof message === "string") return message;
+  if (Array.isArray(message)) return message.join(", ");
+  return null;
 }
