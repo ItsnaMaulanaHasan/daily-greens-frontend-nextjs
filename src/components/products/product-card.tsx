@@ -1,15 +1,10 @@
+import { formatRupiah } from "@/lib/format/currency";
 import type { ProductCardData } from "@/lib/products/map-product-to-card";
 import Image from "next/image";
 
 type ProductCardProps = {
   product: ProductCardData;
 };
-
-const currencyFormatter = new Intl.NumberFormat("id-ID", {
-  style: "currency",
-  currency: "IDR",
-  maximumFractionDigits: 0,
-});
 
 export default function ProductCard({ product }: ProductCardProps) {
   return (
@@ -60,7 +55,7 @@ export default function ProductCard({ product }: ProductCardProps) {
         <p className="mt-6 font-semibold text-slate-900">
           {product.startingPrice === null
             ? "Harga belum tersedia"
-            : `Mulai ${currencyFormatter.format(product.startingPrice)}`}
+            : `Mulai ${formatRupiah(product.startingPrice)}`}
         </p>
       </div>
     </article>
