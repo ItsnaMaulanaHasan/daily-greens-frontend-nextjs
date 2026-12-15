@@ -15,14 +15,14 @@ export type ProductOptionValue = {
   id: string;
   value: string;
   label: string;
-  position: string;
+  position: number;
 };
 
 export type ProductOption = {
   id: string;
   name: string;
   displayName: string;
-  isRequired: string;
+  isRequired: boolean;
   position: number;
   values: ProductOptionValue[];
 };

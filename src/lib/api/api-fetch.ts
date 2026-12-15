@@ -19,6 +19,7 @@ export async function apiFetch<T>(
     throw new ApiError(
       response.status,
       getErrorMessage(body) ?? `API request gagal: ${response.status}`,
+      body,
     );
   }
 
